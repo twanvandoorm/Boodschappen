@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d1a18">
+<title>Lijst+</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brand:     #164C47;
+  --brand-l:   #1d6b64;
+  --brand-ll:  #22807a;
+  --brand-glow:#2bb5aa;
+  --bg:        #0d1a18;
+  --surface:   #111f1d;
+  --surface2:  #162420;
+  --border:    #1e3330;
+  --border2:   #274442;
+  --text:      #e4efee;
+  --muted:     #5a7a77;
+  --dim:       #3a5552;
+
+  --lidl:   #0050aa;
+  --ah:     #00a0e2;
+  --jumbo:  #d4a800;
+  --markt:  #5aab57;
+  --drog:   #c45fa0;
+  --alg:    #7a9e9b;
+
+  --cat-elek:   #4a9fd4;
+  --cat-kled:   #c47ac4;
+  --cat-wonen:  #d4844a;
+  --cat-sport:  #5aab57;
+  --cat-beauty: #d46a8a;
+  --cat-overig: #7a9e9b;
+
+  --prio-hoog:   #e05555;
+  --prio-norm:   #4a9fd4;
+  --prio-laag:   #4caf7d;
+
+  --cadeau: #c4924a;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── HEADER ── */
+#header {
+  background: linear-gradient(135deg, var(--brand) 0%, #0f3a36 100%);
+  padding: 14px 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 3px;
+  color: #fff;
+  line-height: 1;
+}
+.logo-accent { color: var(--brand-glow); }
+.logo-sub {
+  font-size: 9px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.header-btns { display: flex; gap: 8px; align-items: center; }
+
+.btn-icon {
+  background: rgba(255,255,255,0.12);
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  padding: 7px 11px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition: background 0.15s;
+}
+.btn-icon:hover { background: rgba(255,255,255,0.2); }
+
+.btn-add {
+  background: var(--brand-glow);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 2px 8px rgba(43,181,170,0.35);
+  transition: background 0.15s;
+}
+.btn-add:hover { background: #23c9bd; }
+
+/* search */
+.search-wrap {
+  padding: 0 0 10px;
+}
+.search-input {
+  width: 100%;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: #fff;
+  padding: 9px 13px 9px 36px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+}
+.search-input::placeholder { color: rgba(255,255,255,0.35); }
+.search-wrap { position: relative; padding: 0 0 10px; }
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-60%);
+  font-size: 14px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* section tabs */
+.section-tabs {
+  display: flex;
+  margin: 0 -16px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.section-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: rgba(255,255,255,0.45);
+  padding: 10px 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.section-tab.active { color: #fff; border-bottom-color: var(--brand-glow); }
+
+/* ── SUB TABS ── */
+#sub-tabs {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  align-items: center;
+}
+#sub-tabs::-webkit-scrollbar { display: none; }
+
+.sub-tab {
+  border: 1.5px solid;
+  border-radius: 20px;
+  padding: 5px 13px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  background: transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+/* ── EXPORT BAR ── */
+#export-bar {
+  display: none;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  align-items: center;
+}
+#export-bar.open { display: flex; }
+.export-btn {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  color: #ccc;
+  border-radius: 6px;
+  padding: 7px 13px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── MAIN ── */
+main { padding: 16px; }
+
+/* ── BOODSCHAPPEN ── */
+.winkel-section { margin-bottom: 24px; }
+
+.winkel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border-left: 4px solid;
+}
+
+.winkel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.winkel-count {
+  font-size: 11px;
+  color: var(--muted);
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-weight: 500;
+}
+
+.header-actions { display: flex; gap: 6px; }
+
+.clear-btn {
+  background: none;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+.clear-all-btn {
+  background: none;
+  border: 1px solid #3a1a1a;
+  color: #e05555;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.bood-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: opacity 0.2s;
+  animation: fadeIn 0.2s ease;
+}
+.bood-item.checked { opacity: 0.4; }
+.bood-item.checked .bood-name { text-decoration: line-through; color: var(--muted); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+.checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 2px solid var(--border2);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  margin-top: 1px;
+  transition: all 0.15s;
+}
+.checkbox.done { border-color: var(--prio-laag); background: var(--prio-laag); color: #fff; }
+
+.bood-body { flex: 1; min-width: 0; }
+.bood-name { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.bood-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; align-items: center; }
+.bood-qty {
+  font-size: 11px;
+  color: #fff;
+  background: var(--brand-ll);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-weight: 700;
+}
+.bood-note { font-size: 12px; color: var(--muted); font-style: italic; }
+
+.bood-actions { display: flex; gap: 5px; flex-shrink: 0; }
+.act-btn {
+  background: none;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 4px 9px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+.act-del { color: var(--prio-hoog); border-color: #3a1a1a; }
+
+/* ── PRODUCTEN ── */
+.cat-section { margin-bottom: 24px; }
+
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border-left: 4px solid;
+}
+
+.cat-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.cat-count {
+  font-size: 11px;
+  color: var(--muted);
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+  padding: 2px 8px;
+}
+
+.prod-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.prod-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  animation: fadeIn 0.2s ease;
+  border-top: 3px solid;
+}
+
+.prod-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.prio-badge {
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 3px 9px;
+}
+.prio-hoog { background: rgba(224,85,85,0.15); color: var(--prio-hoog); border: 1px solid rgba(224,85,85,0.3); }
+.prio-normaal { background: rgba(74,159,212,0.15); color: var(--prio-norm); border: 1px solid rgba(74,159,212,0.3); }
+.prio-laag { background: rgba(76,175,125,0.15); color: var(--prio-laag); border: 1px solid rgba(76,175,125,0.3); }
+
+.prod-name { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.prod-price {
+  font-size: 13px;
+  color: var(--prio-laag);
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(76,175,125,0.1);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+.prod-note { font-size: 12px; color: var(--muted); font-style: italic; margin-bottom: 10px; line-height: 1.4; }
+.prod-actions {
+  display: flex;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+/* ── CADEAUS ── */
+.cadeau-section { margin-bottom: 20px; }
+
+.cadeau-person-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, var(--brand) 0%, #1a5a54 100%);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border-left: 4px solid var(--cadeau);
+}
+
+.cadeau-person-name {
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cadeau-person-count {
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  padding: 2px 8px;
+}
+
+.cadeau-person-actions { display: flex; gap: 6px; align-items: center; }
+
+.cadeau-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cadeau);
+  border-radius: 10px;
+  padding: 13px 14px;
+  margin-bottom: 8px;
+  animation: fadeIn 0.2s ease;
+}
+
+.cadeau-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+.cadeau-name { font-size: 15px; font-weight: 700; flex: 1; }
+
+.cadeau-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+
+.tag {
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 5px;
+  padding: 2px 8px;
+}
+.tag-price { background: rgba(76,175,125,0.15); color: var(--prio-laag); }
+.tag-occ   { background: rgba(196,146,74,0.15); color: var(--cadeau); }
+.tag-date  { background: rgba(43,181,170,0.15); color: var(--brand-glow); }
+
+.cadeau-note { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.4; }
+.cadeau-actions {
+  display: flex;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+.add-person-btn {
+  width: 100%;
+  background: transparent;
+  border: 2px dashed var(--border2);
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 13px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  margin-top: 4px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.add-person-btn:hover { border-color: var(--brand-glow); color: var(--brand-glow); }
+
+/* ── EMPTY ── */
+.empty { text-align: center; color: var(--dim); padding: 40px 20px; font-size: 15px; }
+
+/* ── MODAL ── */
+#overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 200;
+  align-items: flex-end;
+  justify-content: center;
+}
+#overlay.open { display: flex; }
+
+#modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 16px 16px 0 0;
+  padding: 20px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 92vh;
+  overflow-y: auto;
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.modal-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; text-align: center; }
+
+.form-label {
+  display: block;
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 4px;
+  margin-top: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.form-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 10px 13px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+}
+textarea.form-input { height: 64px; resize: vertical; }
+
+.segment-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.segment {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  color: #aaa;
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+.segment.active { background: var(--brand); border-color: var(--brand-glow); color: #fff; font-weight: 700; }
+
+.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+.btn-cancel {
+  flex: 1;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: #aaa;
+  border-radius: 8px;
+  padding: 13px 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-save {
+  flex: 2;
+  background: var(--brand);
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  padding: 13px 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 2px 8px rgba(22,76,71,0.4);
+}
+
+#person-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#person-overlay.open { display: flex; }
+#person-modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 20px;
+  width: 100%;
+  max-width: 340px;
+}
+
+@media (max-width: 400px) { .prod-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <div class="header-top">
+    <div>
+      <div class="logo">LIJST<span class="logo-accent">+</span></div>
+      <div class="logo-sub">boodschappen · producten · cadeaus</div>
+    </div>
+    <div class="header-btns">
+      <button class="btn-icon" onclick="toggleExport()">💾</button>
+      <button class="btn-add" id="add-btn" onclick="openModal()">+ Toevoegen</button>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" id="search-bar" placeholder="Zoeken..." oninput="render()">
+  </div>
+  <div class="section-tabs">
+    <button class="section-tab active" onclick="setSection('boodschappen',this)">🛒 Boodschappen</button>
+    <button class="section-tab" onclick="setSection('producten',this)">📦 Producten</button>
+    <button class="section-tab" onclick="setSection('cadeaus',this)">🎁 Cadeaus</button>
+  </div>
+</div>
+
+<div id="export-bar">
+  <button class="export-btn" onclick="exportData()">📤 Exporteer backup</button>
+  <label class="export-btn" style="cursor:pointer">
+    📥 Importeer backup
+    <input type="file" accept=".json" style="display:none" onchange="importData(event)">
+  </label>
+  <span style="color:var(--muted);font-size:11px">Sla regelmatig een backup op</span>
+</div>
+
+<div id="sub-tabs"></div>
+<main id="main-content"></main>
+
+<!-- ADD/EDIT MODAL -->
+<div id="overlay" onclick="overlayClick(event)">
+  <div id="modal">
+    <div class="modal-title" id="modal-title">Toevoegen</div>
+
+    <div id="fields-boodschappen">
+      <label class="form-label">Naam</label>
+      <input class="form-input" id="b-name" placeholder="bijv. Melk, Brood...">
+      <label class="form-label">Winkel</label>
+      <div class="segment-row" id="b-winkel-row"></div>
+      <label class="form-label">Hoeveelheid (optioneel)</label>
+      <input class="form-input" id="b-qty" placeholder="bijv. 2x, 1 liter...">
+      <label class="form-label">Notitie (optioneel)</label>
+      <input class="form-input" id="b-note" placeholder="bijv. biologisch, huismerk ok...">
+    </div>
+
+    <div id="fields-producten" style="display:none">
+      <label class="form-label">Naam</label>
+      <input class="form-input" id="p-name" placeholder="bijv. Mechanisch toetsenbord...">
+      <label class="form-label">Categorie</label>
+      <div class="segment-row" id="p-cat-row"></div>
+      <label class="form-label">Prioriteit</label>
+      <div class="segment-row" id="p-prio-row">
+        <button class="segment" onclick="selectSeg('prio','Hoog',this)">🔴 Hoog</button>
+        <button class="segment active" onclick="selectSeg('prio','Normaal',this)">🔵 Normaal</button>
+        <button class="segment" onclick="selectSeg('prio','Laag',this)">🟢 Laag</button>
+      </div>
+      <label class="form-label">Prijs (€, optioneel)</label>
+      <input class="form-input" id="p-price" type="number" step="0.01" placeholder="bijv. 79.99">
+      <label class="form-label">Notitie (optioneel)</label>
+      <textarea class="form-input" id="p-note" placeholder="Extra info, link..."></textarea>
+    </div>
+
+    <div id="fields-cadeaus" style="display:none">
+      <label class="form-label">Cadeau idee</label>
+      <input class="form-input" id="c-name" placeholder="bijv. Kookboek, Koptelefoon...">
+      <label class="form-label">Voor wie</label>
+      <select class="form-input" id="c-person"></select>
+      <label class="form-label">Gelegenheid (optioneel)</label>
+      <input class="form-input" id="c-occ" placeholder="bijv. Verjaardag, Kerst...">
+      <label class="form-label">Datum (optioneel)</label>
+      <input class="form-input" id="c-date" type="date">
+      <label class="form-label">Prijs (€, optioneel)</label>
+      <input class="form-input" id="c-price" type="number" step="0.01" placeholder="bijv. 25.00">
+      <label class="form-label">Notitie (optioneel)</label>
+      <textarea class="form-input" id="c-note" placeholder="Link, winkel, idee..."></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Annuleren</button>
+      <button class="btn-save" onclick="submitForm()">Toevoegen</button>
+    </div>
+  </div>
+</div>
+
+<!-- PERSON MODAL -->
+<div id="person-overlay" onclick="personOverlayClick(event)">
+  <div id="person-modal">
+    <div class="modal-title">Persoon toevoegen</div>
+    <label class="form-label">Naam</label>
+    <input class="form-input" id="person-name-input" placeholder="bijv. Zus, Vriend...">
+    <div class="modal-actions" style="margin-top:16px">
+      <button class="btn-cancel" onclick="closePersonModal()">Annuleren</button>
+      <button class="btn-save" onclick="submitPerson()">Toevoegen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'lijstplus_v2';
+
+const WINKELS = [
+  { id:'lidl',  label:'Lidl',        color:'#0050aa' },
+  { id:'ah',    label:'AH',          color:'#00a0e2' },
+  { id:'jumbo', label:'Jumbo',       color:'#d4a800' },
+  { id:'markt', label:'Markt',       color:'#5aab57' },
+  { id:'drog',  label:'Drogisterij', color:'#c45fa0' },
+  { id:'alg',   label:'Algemeen',    color:'#7a9e9b' },
+];
+
+const CATS = [
+  { id:'elek',   label:'Elektronica', color:'#4a9fd4' },
+  { id:'kled',   label:'Kleding',     color:'#c47ac4' },
+  { id:'wonen',  label:'Wonen',       color:'#d4844a' },
+  { id:'sport',  label:'Sport',       color:'#5aab57' },
+  { id:'beauty', label:'Beauty',      color:'#d46a8a' },
+  { id:'overig', label:'Overig',      color:'#7a9e9b' },
+];
+
+let data = { boodschappen:[], producten:[], cadeaus:[], persons:['Mezelf','Ouders'] };
+let section = 'boodschappen';
+let filterWinkel = null;
+let editId = null;
+let editSection = null;
+let formState = { winkel:'lidl', prio:'Normaal', cat:'overig' };
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      data = { boodschappen:[], producten:[], cadeaus:[], persons:['Mezelf','Ouders'], ...p };
+    }
+  } catch {}
+}
+function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+
+function init() {
+  load();
+  buildWinkelSegments();
+  buildCatSegments();
+  render();
+}
+
+// ── SECTION ──
+function setSection(s, el) {
+  section = s; filterWinkel = null; editId = null;
+  document.querySelectorAll('.section-tab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+// ── RENDER ──
+function render() {
+  renderSubTabs();
+  const main = document.getElementById('main-content');
+  const q = document.getElementById('search-bar').value.trim().toLowerCase();
+  if (section === 'boodschappen') main.innerHTML = renderBoodschappen(q);
+  else if (section === 'producten') main.innerHTML = renderProducten(q);
+  else main.innerHTML = renderCadeaus(q);
+}
+
+// ── BOODSCHAPPEN ──
+function renderBoodschappen(q) {
+  const winkels = filterWinkel ? WINKELS.filter(w => w.id === filterWinkel) : WINKELS;
+  let html = ''; let anyItem = false;
+  winkels.forEach(w => {
+    let items = data.boodschappen.filter(i => i.winkel === w.id);
+    if (q) items = items.filter(i => i.name.toLowerCase().includes(q));
+    if (items.length === 0) return;
+    anyItem = true;
+    const unchecked = items.filter(i => !i.checked).length;
+    html += `<div class="winkel-section">
+      <div class="winkel-header" style="border-left-color:${w.color};background:${w.color}18">
+        <div class="winkel-title" style="color:${w.color}">
+          ${w.label}
+          <span class="winkel-count">${unchecked}/${items.length}</span>
+        </div>
+        <div class="header-actions">
+          <button class="clear-btn" onclick="clearChecked('${w.id}')">✓ wissen</button>
+          <button class="clear-all-btn" onclick="clearAll('${w.id}')">alles wissen</button>
+        </div>
+      </div>`;
+    // unchecked first
+    [...items.filter(i=>!i.checked), ...items.filter(i=>i.checked)].forEach(item => {
+      html += `<div class="bood-item${item.checked?' checked':''}" id="bitem-${item.id}">
+        <div class="checkbox${item.checked?' done':''}" onclick="toggleCheck(${item.id})">${item.checked?'✓':''}</div>
+        <div class="bood-body">
+          <div class="bood-name">${esc(item.name)}</div>
+          <div class="bood-meta">
+            ${item.qty?`<span class="bood-qty">${esc(item.qty)}</span>`:''}
+            ${item.note?`<span class="bood-note">${esc(item.note)}</span>`:''}
+          </div>
+        </div>
+        <div class="bood-actions">
+          <button class="act-btn" onclick="editItem(${item.id},'boodschappen')">✏️</button>
+          <button class="act-btn act-del" onclick="deleteItem(${item.id},'boodschappen')">🗑</button>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+  });
+  return anyItem ? html : '<div class="empty">Nog geen boodschappen toegevoegd →</div>';
+}
+
+function toggleCheck(id) {
+  const item = data.boodschappen.find(i => i.id === id);
+  if (item) { item.checked = !item.checked; save(); render(); }
+}
+function clearChecked(wid) {
+  data.boodschappen = data.boodschappen.filter(i => !(i.winkel===wid && i.checked));
+  save(); render();
+}
+function clearAll(wid) {
+  if (!confirm('Hele lijst voor deze winkel wissen?')) return;
+  data.boodschappen = data.boodschappen.filter(i => i.winkel !== wid);
+  save(); render();
+}
+
+// ── PRODUCTEN ──
+function renderProducten(q) {
+  let items = [...data.producten];
+  if (q) items = items.filter(i => i.name.toLowerCase().includes(q));
+  if (items.length === 0) return '<div class="empty">Nog geen producten toegevoegd →</div>';
+
+  let html = '';
+  CATS.forEach(cat => {
+    const catItems = items.filter(i => i.cat === cat.id);
+    if (catItems.length === 0) return;
+    const sorted = catItems.sort((a,b) => {
+      const o = { Hoog:0, Normaal:1, Laag:2 };
+      return (o[a.prio]??1)-(o[b.prio]??1);
+    });
+    html += `<div class="cat-section">
+      <div class="cat-header" style="border-left-color:${cat.color};background:${cat.color}18">
+        <span class="cat-label" style="color:${cat.color}">${cat.label}</span>
+        <span class="cat-count">${catItems.length}</span>
+      </div>
+      <div class="prod-grid">
+        ${sorted.map(item => {
+          const prioClass = item.prio==='Hoog'?'prio-hoog':item.prio==='Laag'?'prio-laag':'prio-normaal';
+          const prioIcon = item.prio==='Hoog'?'🔴':item.prio==='Laag'?'🟢':'🔵';
+          return `<div class="prod-card" style="border-top-color:${cat.color}">
+            <div class="prod-card-top">
+              <span class="prio-badge ${prioClass}">${prioIcon} ${item.prio}</span>
+            </div>
+            <div class="prod-name">${esc(item.name)}</div>
+            ${item.price?`<div class="prod-price">💶 €${item.price}</div>`:''}
+            ${item.note?`<div class="prod-note">${esc(item.note)}</div>`:''}
+            <div class="prod-actions">
+              <button class="act-btn" onclick="editItem(${item.id},'producten')">✏️ Bewerken</button>
+              <button class="act-btn act-del" onclick="deleteItem(${item.id},'producten')">🗑</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  });
+  return html || '<div class="empty">Geen resultaten</div>';
+}
+
+// ── CADEAUS ──
+function renderCadeaus(q) {
+  let html = '';
+  data.persons.forEach(person => {
+    let items = data.cadeaus.filter(i => i.person === person);
+    if (q) items = items.filter(i => i.name.toLowerCase().includes(q) || (i.occ||'').toLowerCase().includes(q));
+    html += `<div class="cadeau-section">
+      <div class="cadeau-person-header" onclick="togglePersonSection('ps-${safeid(person)}')">
+        <div class="cadeau-person-name">
+          🎁 ${esc(person)}
+          <span class="cadeau-person-count">${items.length} idee${items.length!==1?'ën':''}</span>
+        </div>
+        <div class="cadeau-person-actions">
+          <button class="act-btn act-del" style="font-size:11px;padding:3px 8px" onclick="event.stopPropagation();deletePerson('${esc(person)}')">🗑</button>
+          <span style="color:rgba(255,255,255,0.5);font-size:20px">›</span>
+        </div>
+      </div>
+      <div class="cadeau-items" id="ps-${safeid(person)}">`;
+    if (items.length === 0) {
+      html += `<div class="empty" style="padding:20px">Nog geen ideeën voor ${esc(person)}</div>`;
+    } else {
+      items.forEach(item => {
+        html += `<div class="cadeau-card">
+          <div class="cadeau-top"><div class="cadeau-name">${esc(item.name)}</div></div>
+          <div class="cadeau-tags">
+            ${item.price?`<span class="tag tag-price">💶 €${item.price}</span>`:''}
+            ${item.occ?`<span class="tag tag-occ">🎉 ${esc(item.occ)}</span>`:''}
+            ${item.date?`<span class="tag tag-date">📅 ${formatDate(item.date)}</span>`:''}
+          </div>
+          ${item.note?`<div class="cadeau-note">${esc(item.note)}</div>`:''}
+          <div class="cadeau-actions">
+            <button class="act-btn" onclick="editItem(${item.id},'cadeaus')">✏️ Bewerken</button>
+            <button class="act-btn act-del" onclick="deleteItem(${item.id},'cadeaus')">🗑</button>
+          </div>
+        </div>`;
+      });
+    }
+    html += `</div></div>`;
+  });
+  html += `<button class="add-person-btn" onclick="openPersonModal()">+ Persoon toevoegen</button>`;
+  return html;
+}
+
+function togglePersonSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ── SUB TABS ──
+function renderSubTabs() {
+  const el = document.getElementById('sub-tabs');
+  if (section === 'boodschappen') {
+    el.style.display = 'flex';
+    el.innerHTML = WINKELS.map(w => {
+      const active = filterWinkel === w.id;
+      return `<button class="sub-tab" style="border-color:${w.color};color:${active?'#fff':w.color};background:${active?w.color:'transparent'}"
+        onclick="setWinkelFilter('${w.id}')">${w.label}</button>`;
+    }).join('');
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+function setWinkelFilter(id) {
+  filterWinkel = filterWinkel === id ? null : id;
+  render();
+}
+
+// ── MODAL ──
+function openModal(item, sec) {
+  const s = sec || section;
+  editSection = s; editId = item ? item.id : null;
+
+  document.getElementById('fields-boodschappen').style.display = s==='boodschappen'?'block':'none';
+  document.getElementById('fields-producten').style.display    = s==='producten'?'block':'none';
+  document.getElementById('fields-cadeaus').style.display      = s==='cadeaus'?'block':'none';
+
+  const isEdit = !!item;
+  document.getElementById('modal-title').textContent = isEdit ? 'Bewerken' : (s==='boodschappen'?'Boodschap toevoegen':s==='producten'?'Product toevoegen':'Cadeau idee toevoegen');
+  document.querySelector('.btn-save').textContent = isEdit ? 'Opslaan' : 'Toevoegen';
+
+  if (s === 'boodschappen') {
+    document.getElementById('b-name').value = item ? item.name : '';
+    document.getElementById('b-qty').value  = item ? (item.qty||'') : '';
+    document.getElementById('b-note').value = item ? (item.note||'') : '';
+    formState.winkel = item ? item.winkel : (filterWinkel||'lidl');
+    setWinkelSegment(formState.winkel);
+  } else if (s === 'producten') {
+    document.getElementById('p-name').value  = item ? item.name : '';
+    document.getElementById('p-price').value = item ? (item.price||'') : '';
+    document.getElementById('p-note').value  = item ? (item.note||'') : '';
+    formState.prio = item ? item.prio : 'Normaal';
+    formState.cat  = item ? item.cat : 'overig';
+    syncSegRow('p-prio-row', item ? item.prio : 'Normaal');
+    syncCatRow(formState.cat);
+  } else if (s === 'cadeaus') {
+    document.getElementById('c-name').value  = item ? item.name : '';
+    document.getElementById('c-occ').value   = item ? (item.occ||'') : '';
+    document.getElementById('c-date').value  = item ? (item.date||'') : '';
+    document.getElementById('c-price').value = item ? (item.price||'') : '';
+    document.getElementById('c-note').value  = item ? (item.note||'') : '';
+    buildPersonSelect(item ? item.person : null);
+  }
+
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal() { document.getElementById('overlay').classList.remove('open'); editId = null; }
+function overlayClick(e) { if (e.target===document.getElementById('overlay')) closeModal(); }
+
+function submitForm() {
+  const s = editSection;
+  let newItem = {};
+  if (s === 'boodschappen') {
+    const name = document.getElementById('b-name').value.trim();
+    if (!name) { document.getElementById('b-name').focus(); return; }
+    newItem = { id:editId||Date.now(), name, winkel:formState.winkel, qty:document.getElementById('b-qty').value.trim(), note:document.getElementById('b-note').value.trim(), checked:false };
+    if (editId) { const old = data.boodschappen.find(i=>i.id===editId); if(old) newItem.checked = old.checked; }
+  } else if (s === 'producten') {
+    const name = document.getElementById('p-name').value.trim();
+    if (!name) { document.getElementById('p-name').focus(); return; }
+    newItem = { id:editId||Date.now(), name, cat:formState.cat, prio:formState.prio, price:document.getElementById('p-price').value, note:document.getElementById('p-note').value.trim() };
+  } else if (s === 'cadeaus') {
+    const name = document.getElementById('c-name').value.trim();
+    if (!name) { document.getElementById('c-name').focus(); return; }
+    newItem = { id:editId||Date.now(), name, person:document.getElementById('c-person').value, occ:document.getElementById('c-occ').value.trim(), date:document.getElementById('c-date').value, price:document.getElementById('c-price').value, note:document.getElementById('c-note').value.trim() };
+  }
+  if (editId) { data[s] = data[s].map(i => i.id===editId ? newItem : i); }
+  else { data[s].push(newItem); }
+  save(); closeModal(); render();
+}
+
+function editItem(id, sec) {
+  const item = data[sec].find(i => i.id === id);
+  if (item) openModal(item, sec);
+}
+function deleteItem(id, sec) {
+  if (!confirm('Verwijderen?')) return;
+  data[sec] = data[sec].filter(i => i.id !== id);
+  save(); render();
+}
+
+// ── PERSON MODAL ──
+function openPersonModal() {
+  document.getElementById('person-name-input').value = '';
+  document.getElementById('person-overlay').classList.add('open');
+  setTimeout(() => document.getElementById('person-name-input').focus(), 100);
+}
+function closePersonModal() { document.getElementById('person-overlay').classList.remove('open'); }
+function personOverlayClick(e) { if (e.target===document.getElementById('person-overlay')) closePersonModal(); }
+function submitPerson() {
+  const name = document.getElementById('person-name-input').value.trim();
+  if (!name) return;
+  if (!data.persons.includes(name)) { data.persons.push(name); save(); }
+  closePersonModal(); render();
+}
+function deletePerson(name) {
+  if (!confirm(`"${name}" en alle cadeaus verwijderen?`)) return;
+  data.persons = data.persons.filter(p => p !== name);
+  data.cadeaus = data.cadeaus.filter(i => i.person !== name);
+  save(); render();
+}
+
+// ── SEGMENTS ──
+function buildWinkelSegments() {
+  const row = document.getElementById('b-winkel-row');
+  row.innerHTML = WINKELS.map((w,i) => `
+    <button class="segment${i===0?' active':''}" id="wseg-${w.id}" onclick="selectWinkel('${w.id}',this)">${w.label}</button>`).join('');
+}
+function selectWinkel(id, btn) {
+  formState.winkel = id;
+  document.querySelectorAll('#b-winkel-row .segment').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setWinkelSegment(id) {
+  document.querySelectorAll('#b-winkel-row .segment').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('wseg-'+id);
+  if (btn) btn.classList.add('active');
+}
+
+function buildCatSegments() {
+  const row = document.getElementById('p-cat-row');
+  row.innerHTML = CATS.map((c,i) => `
+    <button class="segment${i===CATS.length-1?' active':''}" id="cseg-${c.id}" onclick="selectCat('${c.id}',this)">${c.label}</button>`).join('');
+}
+function selectCat(id, btn) {
+  formState.cat = id;
+  document.querySelectorAll('#p-cat-row .segment').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function syncCatRow(id) {
+  document.querySelectorAll('#p-cat-row .segment').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('cseg-'+id);
+  if (btn) btn.classList.add('active');
+}
+
+function selectSeg(field, value, btn) {
+  formState[field] = value;
+  const row = btn.closest('.segment-row');
+  row.querySelectorAll('.segment').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function syncSegRow(rowId, value) {
+  const row = document.getElementById(rowId);
+  if (!row) return;
+  const map = { 'Hoog':'🔴 Hoog','Normaal':'🔵 Normaal','Laag':'🟢 Laag' };
+  row.querySelectorAll('.segment').forEach(b => b.classList.toggle('active', b.textContent.trim() === map[value]));
+}
+
+function buildPersonSelect(selected) {
+  const sel = document.getElementById('c-person');
+  sel.innerHTML = data.persons.map(p => `<option value="${esc(p)}"${p===selected?' selected':''}>${esc(p)}</option>`).join('');
+}
+
+// ── EXPORT/IMPORT ──
+function toggleExport() { document.getElementById('export-bar').classList.toggle('open'); }
+function exportData() {
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='lijst-backup.json'; a.click();
+  URL.revokeObjectURL(url);
+}
+function importData(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const p = JSON.parse(ev.target.result);
+      data = { boodschappen:[],producten:[],cadeaus:[],persons:['Mezelf','Ouders'],...p };
+      save(); render(); alert('Backup geladen!');
+    } catch { alert('Kan bestand niet lezen'); }
+  };
+  reader.readAsText(file); e.target.value='';
+}
+
+// ── HELPERS ──
+function formatDate(d) {
+  if (!d) return '';
+  return new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+}
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function safeid(s) { return String(s).replace(/[^a-zA-Z0-9]/g,'_'); }
+
+init();
+</script>
+</body>
+</html>
